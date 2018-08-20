@@ -5,6 +5,8 @@ pysiral is the **py**thon **s**ea **i**ce **r**adar **al**timetry processing lib
 2. Copernicus Climate Change Service
 3. AWI CryoSat-2 sea ice product
 
+The availability of pysiral as open source tool is meant to stimulate scientific collaboration and to improve the replicability of data records in the field of sea-ice remote sensing.
+
 ## Supported Radar Altimeter Platforms
 
 ## How to use pysiral
