@@ -1,1 +1,1 @@
-## Using pysiral
+Please also see [documentation website at the Alfred Wegener Institute](https://spaces.awi.de/confluence/pages/viewpage.action?pageId=185827416) for additional information.  
