@@ -1,1 +1,10 @@
-## Using pysiral
+This page gives an overview of the intended workflow for the retrieval of geophysical parameters (freeboard, thickness) from primary radar altimeter data. The general philosophy of pysiral is to have separate tools with dedicated output products for the different data processing levels of satellite data.
+
+## Main Processing Tools
+
+| Tool | Description | Input | Output |
+| ---- | ----------- | ----- | ------ |
+| `pysiral_l1bpreproc.py` | Generates a unified Level-1 data format from various input formats of supported missions as input for higher level processors: <ul><li> Subsetting to northern/southern hemisphere </li><li> Generation of product metadata </li><li> Merging of L1B products if there are in different source files </li><li> (improved sea surface height retrieval) </li><li> Generation of regular spaced L1P data (if applicable) </li><li> Pre-computation of waveform classifiers </li><li> Various harmonizations across different parameters </li></ul> | <ul><li> pysiral config files </li><li>  primary data repository </li></ul> | L1P |
+| `pysiral_l2proc.py` | Along-track generation of geophysical parameters: <ul><li> Extracting of along-track auxiliary parameters </li><li> Surface type classification </li><li> Waveform Retracking </li><li> Estimation of radar freeboard / freeboard / ice thickness </li></ul> | <ul><li> L1P </li><li> Auxiliary data sets </li><li> Level-2 algorithm settings </li><li> L2i output definition <ul><li> | L2i |
+| `pysiral_l2preproc.py` | Generating daily collections of points with valid freeboard data | <ul><li> L2i </li><li> L2P output definition | L2P |
+| `pysiral_l3proc.py` | Generation of gridded (Level-3) products: <ul><li> Configurable gridding methods </li><li>     Variable grids </li><li> Masking & filtering </li><li> Grid statistics </li><li> Status & quality indicator flags </li><li> Uncertainty of gridded data <ul><li> | <ul><li> L2i </li><li> Level-3 algorithm settings </li><li> Grid definition </li><li> L3C output definition | L3C |
