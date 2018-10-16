@@ -63,9 +63,7 @@ pysiral depends on pykdtree via pyresample. The build process of pykdtree of the
 
 After the installation of the python package, scripts and config files can be found at the following location. 
 
-**python package**: `PATH_OF_PYTHON_DIST_OR_ENV/Lib/site-packages/pysiral`
-**config files**: `USER_HOME/.pysiral-cfg`
-
-ℹ️ The path in the user home directory after a fresh installation will only be created at the first import of pysiral in python. 
+- **python package**: `PATH_OF_PYTHON_DIST_OR_ENV/Lib/site-packages/pysiral`
+- **config files**: `USER_HOME/.pysiral-cfg` (ℹ️ The path in the user home directory after a fresh installation will only be created at the first import of pysiral in python)
 
 
