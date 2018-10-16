@@ -16,4 +16,6 @@ Primary input data for pysiral is Level-1b (geolocated echo waveforms) of radar 
 3. ERS-1/2 (SGDR)
 4. Sentinel-3A (L2 WAT)
 
-## How to use pysiral
+## Using pysiral
+
+[Software Requirements](https://github.com/shendric/pysiral/wiki/Software-Requirements)
