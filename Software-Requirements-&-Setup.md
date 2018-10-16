@@ -50,3 +50,22 @@ The pysiral python package can be installed using `pip`. This process will also 
 
    `pip install https://github.com/shendric/pysiral/archive/vX.Y.Z.tar.gz`
 
+
+***
+
+⚠️ Windows Users: 
+
+pysiral depends on pykdtree via pyresample. The build process of pykdtree of the current version will fail with the Visual C++ for Python 2.7 compiler due to a missing library. To solve this issue, copy [stdint.h](https://github.com/mattn/gntp-send/blob/master/include/msinttypes/stdint.h) into the include directory of the compiler:
+
+`%APPDATA%\Local\Programs\Common\Microsoft\Visual C++ for Python\9.0\VC\include`
+
+## Location of scripts and config files
+
+After the installation of the python package, scripts and config files can be found at the following location. 
+
+**python package**: `PATH_OF_PYTHON_DIST_OR_ENV/Lib/site-packages/pysiral`
+**config files**: `USER_HOME/.pysiral-cfg`
+
+ℹ️ The path in the user home directory after a fresh installation will only be created at the first import of pysiral in python. 
+
+
