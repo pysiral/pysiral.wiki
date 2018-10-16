@@ -13,3 +13,4 @@ The availability of pysiral as open source tool is meant to stimulate scientific
 
 1. [Software requirements & pysiral installation](https://github.com/shendric/pysiral/wiki/Software-Requirements)
 2. [Supported Data Sources](https://github.com/shendric/pysiral/wiki/Supported-Data-Sources)
+3. [Using pysiral](https://github.com/shendric/pysiral/wiki/Using-pysiral)
