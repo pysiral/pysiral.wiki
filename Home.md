@@ -7,16 +7,9 @@ pysiral is the **py**thon **s**ea **i**ce **r**adar **al**timetry processing lib
 
 The availability of pysiral as open source tool is meant to stimulate scientific collaboration and to improve the replicability of data records in the field of sea-ice remote sensing.
 
-## Supported Radar Altimeter Platforms
-
-Primary input data for pysiral is Level-1b (geolocated echo waveforms) of radar altimeter data. The following input data sets are currently supported: 
-
-1. CryoSat-2 (baseline-C)
-2. Envisat (SGDR v2.1)
-3. ERS-1/2 (SGDR)
-4. Sentinel-3A (L2 WAT)
+***
 
 ## pysiral Documentation
 
-[Software requirements & pysiral installation](https://github.com/shendric/pysiral/wiki/Software-Requirements)
-[Supported Data Sources](https://github.com/shendric/pysiral/wiki/Supported-Data-Sources)
+1. [Software requirements & pysiral installation](https://github.com/shendric/pysiral/wiki/Software-Requirements)
+2. [Supported Data Sources](https://github.com/shendric/pysiral/wiki/Supported-Data-Sources)
