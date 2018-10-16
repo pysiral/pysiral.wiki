@@ -13,7 +13,7 @@ The requirements for pysiral are
 
 It is recommended to use pysiral in defined virtual environments, especially in an operational setup. This step is optional however. 
 
-Creating a python environment with the Anaconda distribution:
+Creating a python environment with the name `ENV_NAME` (e.g. `pysiral-production`) with the Anaconda distribution:
 
 ```
 # Create the environment
@@ -40,4 +40,13 @@ Creating a python environment with the `virtualenv` python package:
 ```
 
 ## Installing pysiral
+
+The pysiral python package can be installed using `pip`. This process will also install all python packages required for pysiral. The commands to install pysiral are: 
+
+1. (optional) Activate the python environment
+
+   `activate ENV_NAME`
+2. Install pysiral directly from github. The user needs to specify the version `X.Y.Z` (e.g. `0.6.4`). 
+
+   `pip install https://github.com/shendric/pysiral/archive/vX.Y.Z.tar.gz`
 
