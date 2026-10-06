@@ -1,5 +1,13 @@
 # CryoTEMPO Winter Sea Ice - Baseline-F: Installation and Production
 
+## Checklist
+
+Setup
+
+- [ ] [Install pysiral from branch production/cryotempo-f001](#installation)
+- [ ] Download static auxiliary data files
+  - [ ] [Download DTU25 mean sea surface](dtu25-mean-sea-surface)
+
 ## Open Actions
 
 This section logs open actions for the CryoTEMPO Baseline-F release of the Winter Sea Ice and Polar Ocean thematic Products
