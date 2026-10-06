@@ -47,6 +47,18 @@ pip install git+https://www.github.com/pysiral/pysiral.git@production/cryotempo-
 
 #### CryoTEMPO Surface Classification
 
+The CryoTEMPO surface classification masks are new in Baseline-F. The netCDF files can be downloaded from the AWI ftp server
+(Anonymous Login, Encryption Disabled)
+
+```
+ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/
+```
+
+
+| Hemisphere | FTP Link  |
+| ---------- | --------- | 
+| Arctic     | [cryotempo-surface_classification-nh-250m-v1p0.nc](ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/cryotempo-surface_classification-nh-250m-v1p0.nc) |
+| Antarctic     | [cryotempo-surface_classification-nh-250m-v1p0.nc](ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/cryotempo-surface_classification-sh-250m-v1p0.nc) |
 
 
 #### OSI-SAF sea ice concentration CDR/ICDR
