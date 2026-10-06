@@ -66,9 +66,13 @@ ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/
 ### CryoTEMPO Northern Hemisphere Snow Climatology v1.1
 
 An update version of the CryoTEMPO Northern Hemisphere Snow Climatology can be downloaded from 
-the AWI gitlab: [snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc](https://gitlab.awi.de/siteo/cryotempo/cryotempo-snowclim-v2/-/blob/main/snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc?ref_type=heads)
+the AWI gitlab: 
 
-The file needs to be placed in the same directory as version 1.0 in CryoTEMPO WSI baseline-E:
+| Hemisphere | HTTPS Link  |
+| ---------- | --------- | 
+| Arctic | [snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc](https://gitlab.awi.de/siteo/cryotempo/cryotempo-snowclim-v2/-/blob/main/snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc?ref_type=heads) |
+
+The file needs to be placed in the same directory as version 1.0 in CryoTEMPO WSI baseline-E.
 
 
 #### DTU25 Mean Sea Surface
