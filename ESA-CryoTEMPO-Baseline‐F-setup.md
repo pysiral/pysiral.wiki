@@ -2,11 +2,21 @@
 
 ## Checklist
 
-Setup
+**Setup**
 
 - [ ] [Install pysiral from branch production/cryotempo-f001](#installation)
 - [ ] Download static auxiliary data files
-  - [ ] [Download DTU25 mean sea surface](dtu25-mean-sea-surface)
+  - [ ] CryoTEMPO surface classification masks
+  - [ ] [DTU25 mean sea surface](dtu25-mean-sea-surface)
+  - [ ] Arctic Snow Climatology v1.1
+- [ ] Setup operational download for
+  - [ ] operational OSI-SAF sea ice concentration (OSI-408g)
+  - [ ] US National Ice Center Ice Charts
+- [ ] Setup operational ice chart conversion tool
+
+
+
+ 
 
 ## Open Actions
 
