@@ -4,6 +4,9 @@
 
 This section logs open actions for the CryoTEMPO Baseline-F release of the Winter Sea Ice and Polar Ocean thematic Products
 
+- [ ] Level-2 processor settings for Polar Ocean are not yet included. 
+- [ ] The CryoSat-2 ICE L1b baseline-F includes updated tides. Does this need to be reflected in the preprocessor settings?
+
 ## Changelog
 
 Compared to the baseline-E release several aspects across all processing levels have changed in the baseline-F release. 
@@ -25,13 +28,15 @@ described further below.
 
 ## Installation
 
-The intended install method of pysiral is `pip`  the github repository. 
+The intended install method of pysiral is `pip` directed to the production branch (`production/cryotempo-f001`)
+on github:
 
 ```bash
 pip install git+https://www.github.com/pysiral/pysiral.git@production/cryotempo-f001
 ```
 
-**Note**: pysiral requires a python version >= 3.10 and has been tested until python 3.14. 
+> [!NOTE]
+> The pysiral CryoTEMPO baseline-F branch requires a python version >= 3.10 and has been tested until python 3.14. 
 
 
 ## Operation
