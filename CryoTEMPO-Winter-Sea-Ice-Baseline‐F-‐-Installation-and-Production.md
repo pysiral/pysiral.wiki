@@ -5,7 +5,7 @@ and polar ocean (PO) production systems and the procedures for operation.
 
 This section logs open actions for the CryoTEMPO Baseline-F release of the Winter Sea Ice and Polar Ocean thematic Products
 
-- [ ] Level-2 processor settings for Polar Ocean are not yet included. 
+- [ ] Level-2 processor settings for Polar Ocean are not yet included.
 - [ ] The CryoSat-2 ICE L1b baseline-F includes updated tides. Does this need to be reflected in the preprocessor settings?
 
 # Checklist
@@ -118,6 +118,8 @@ The local directory of the netCDF file needs to be added to the tag `auxdata_rep
 
 # Operation
 
+This section describes the necessary processor calls for operational
+production of the CryTEMPO baseline-F products.
 
 ## Level-1 Pre-Processor
 
