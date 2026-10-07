@@ -6,6 +6,8 @@ and polar ocean (PO) production systems and the procedures for operation.
 This section logs open actions for the CryoTEMPO Baseline-F release of the Winter Sea Ice and Polar Ocean thematic Products
 
 - [ ] Level-2 processor settings for Polar Ocean are not yet included.
+- [ ] Include updated version of the Mean Dynamic Topography ?
+- [ ] Add update SLA uncertainty for Polar Ocean. 
 - [ ] The CryoSat-2 ICE L1b baseline-F includes updated tides. Does this need to be reflected in the preprocessor settings?
 
 # Checklist
