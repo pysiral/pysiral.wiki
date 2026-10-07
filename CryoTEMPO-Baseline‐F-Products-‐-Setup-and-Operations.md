@@ -132,7 +132,7 @@ production of the CryTEMPO baseline-F products.
 
 ## Level-1 Pre-Processor
 
-The generic call for the Level-1 PreProcessor in the case of CryoTEMPO data is: 
+The call for the Level-1 PreProcessor in the case of CryoTEMPO data is: 
 
 ```bash 
 pysiral l1preproc {l1p_settings} {processing_period} [--hemisphere {hemisphere}]
@@ -144,16 +144,54 @@ where
 | --- | ------------------ |
 | `l1p_settings` | baseline-E NRT:`cryosat2_esa_ipf1e_cryotempo_baseline_f001_nrt_v1p5`<br>baseline-E REP : `cryosat2_esa_ipf1e_cryotempo_baseline_f001_rep_v1p5`<br>baseline-F NRT : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_nrt_v1p0`<br>baseline-F REP : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_rep_v1p0` |
 | `processing_period` | `{yyyy}{mm}[{dd}][:{yyyy}{mm}[{dd}]`<br>Processing period that can either be a single day (`2019-04-03`), a single month (`2019-04`) or a range of days or months (two ':'-separated definitions) |
-| {hemisphere} | Either `nh` or `sh` (Optional: If omitted output will be generated for both hemisphere. |
+| `{hemisphere}` | Either `nh` or `sh` (Optional: If omitted output will be generated for both hemisphere. |
 
 > [!NOTE]
 > - Type `pysiral l1prepoc --help` to get full documentation of the Level-1 pre-processor arguments.
 > - L1P output files are described by the L1P id and a version since this release. The L1P id for pre-processed CryoSat-2 data with the CryoTEMPO settings is `esa_pds_ipf1e_ct` for ICE baseline-E and `esa_pds_ipf1f_ct` for ICE baseline-F
 
+## Level-2 Processor - Time Periods
 
+This version of the Level-2 processor is to be used for processing full days or months of pre-processed L1 data. 
 
-## Level-2 Processor
+The call for the Level-1 PreProcessor in the case of CryoTEMPO data is: 
+
+```bash 
+pysiral l2proc esa_cryosat2_cryotempo_{theme}_{hemisphere}_{timeliness}_f001 {processing_period} --input-version {l1p_id}:{l1p_version} --source-dataset-id {source_dataset_id} -l2-output {l2_outputs}
+```
+where 
+
+| Tag | Options  |
+| --- | ------------------ |
+| `theme` | Either `si` (Winter Sea Ice) or `po` (Polar Ocean) |
+| `hemisphere` | Either `nh` or `sh` |
+| `timeliness` | Either `nrt` or `rep` | 
+| `processing_period` | `{yyyy}{mm}[{dd}][:{yyyy}{mm}[{dd}]`<br>Processing period that can either be a single day (`2019-04-03`), a single month (`2019-04`) or a range of days or months (two ':'-separated definitions) |
+| `l1p_id`:`l1p_version` | `esa_pds_ipf1e_ct:v1p5` for CryoSat-2 ICE L1b baseline-E<br>`esa_pds_ipf1f_ct:v1p0` for CryoSat-2 ICE L1b baseline-F |
+| `source-dataset-id` | `baseline_e` for CryoSat-2 ICE L1b baseline-E reprocessed<br>`baseline_e_nrt` for CryoSat-2 ICE L1b baseline-E near real-time<br>`baseline_f` for CryoSat-2 ICE L1b baseline-F reprocessed<br>`baseline_f_nrt` for CryoSat-2 ICE L1b baseline-F near real-time<br>(Must match the tags used in `local_machine_def.yaml`)   |
+| `l2_outputs` | List of output files (:Warning: WSI needs both production and internal output for gridding)<br>theme=`si`: `l2i_esa_cryotempo_si_f001-internal` `l2i_esa_cryotempo_si_f001-production`<br>theme=`pi`: `l2i_esa_cryotempo_po_f001-production` (?) 
+
+> [!NOTE]
+> - Type `pysiral l2proc --help` to get full documentation of the Level-2 processor arguments.
+> - The arguments `--input-version` and `--source-dataset-id` have redundant, but the source dataset ID is used to identify the location of the l1p files, while the input version determines the sub-folders for the specific l1p version. This will be simplified in future versions of pysiral. 
+
+## Level-2 Processor - Specific Files
+
+This version of the Level-2 processor works with a list of pre-defined files rather
+than a time period with daily granularity. It will be used for processing near real-time
+data with optimized latency. 
+
+> [!NOTE]
+> To be completed
+
 
 ## Level-2 Pre-Processor
 
+> [!NOTE]
+> To be completed
+
+
 ## Level-3 Processor
+
+> [!NOTE]
+> To be completed
