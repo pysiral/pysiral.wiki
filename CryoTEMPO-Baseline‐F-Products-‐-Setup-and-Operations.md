@@ -56,7 +56,13 @@ pip install git+https://www.github.com/pysiral/pysiral.git@production/cryotempo-
 
 # Input Data
 
-## New and Updated Auxiliary Datafiles
+## CryoSat-2 Primary Data
+
+The CryoTEMPO baseline-F production branch is configured to use both baseline-E & F of the CryoSat-2 ICE L1b products for near real-time and reprocessed latencies. The required radar modes are `sar` and `sin`. 
+
+
+## Auxiliary Datasets
+
 
 ### CryoTEMPO Surface Classification
 
@@ -73,7 +79,7 @@ ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/
 | Antarctic     | [cryotempo-surface_classification-nh-250m-v1p0.nc](ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/cryotempo-surface_classification-sh-250m-v1p0.nc) |
 
 
-## OSI-SAF sea ice concentration near real-time product
+### Sea ice concentration (NRT)
 
 The [Sea-Ice Concentration (AMSR3) - OSI-408-g](https://osi-saf.eumetsat.int/products/osi-408-g) auxiliary data fiels is needed for the Cryo-TEMPO near real-time product.
 
@@ -89,11 +95,11 @@ The expected filename is `ice_conc_{hemisphere}_polstere-100_amsr3_{yyyy}{mm}{dd
 > to AMSR3, the current near real-time processor settings will not work with older
 > OSI-408 data.
 
-### OSI-SAF sea ice concentration CDR/ICDR
+### Sea Ice Concentration (REP)
 
 
 
-## CryoTEMPO Northern Hemisphere Snow Climatology v1.1
+### Arctic Snow Climatology
 
 An update version of the CryoTEMPO Northern Hemisphere Snow Climatology can be downloaded from the AWI gitlab:
 
@@ -103,6 +109,9 @@ An update version of the CryoTEMPO Northern Hemisphere Snow Climatology can be d
 
 The file needs to be placed in the same directory as version 1.0 in CryoTEMPO WSI baseline-E.
 
+### Antarctic Snow Climatology
+
+
 ### DTU25 Mean Sea Surface
 
 The most recent version of the DTU mean sea surface can be downloaded at [data.dtu.dk](https://data.dtu.dk/articles/dataset/DTU25MSS_Mean_Sea_Surface/29412275).
@@ -111,7 +120,7 @@ The CryoTEMPO implementation requires the version based on the WGS84 ellipsoid (
 
 The local directory of the netCDF file needs to be added to the tag `auxdata_repository.mss.dtu25` in `local_machine_def.yaml`.
 
-#### Dataset Citation
+Dataset Citation:
 
 > Andersen, Ole Baltazar; Nilsson, Bjarke (2025). DTU25MSS Mean Sea Surface. Technical University of Denmark. Dataset. https://doi.org/10.11583/DTU.29412275.v2
 
@@ -122,6 +131,26 @@ This section describes the necessary processor calls for operational
 production of the CryTEMPO baseline-F products.
 
 ## Level-1 Pre-Processor
+
+The generic call for the Level-1 PreProcessor in the case of CryoTEMPO data is: 
+
+```bash 
+pysiral l1preproc {l1p_settings} {processing_period} [--hemisphere {hemisphere}]
+```
+
+where
+
+| Tag | Options  |
+| --- | ------------------ |
+| `l1p_settings` | baseline-E NRT:`cryosat2_esa_ipf1e_cryotempo_baseline_f001_nrt_v1p5`<br>baseline-E REP : `cryosat2_esa_ipf1e_cryotempo_baseline_f001_rep_v1p5`<br>baseline-F NRT : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_nrt_v1p0`<br>baseline-F REP : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_rep_v1p0` |
+| `processing_period` | `{yyyy}{mm}[{dd}][:{yyyy}{mm}[{dd}]`<br>Processing period that can either be a single day (`2019-04-03`), a single month (`2019-04`) or a range of days or months (two ':'-separated definitions) |
+| {hemisphere} | Either `nh` or `sh` (Optional: If omitted output will be generated for both hemisphere. |
+
+> [!NOTE]
+> - Type `pysiral l1prepoc --help` to get full documentation of the Level-1 pre-processor arguments.
+> - L1P output files are described by the L1P id and a version since this release. The L1P id for pre-processed CryoSat-2 data with the CryoTEMPO settings is `esa_pds_ipf1e_ct` for ICE baseline-E and `esa_pds_ipf1f_ct` for ICE baseline-F
+
+
 
 ## Level-2 Processor
 
