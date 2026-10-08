@@ -1,3 +1,3 @@
 Useful Links: 
 
-[AWI SIRAL project](https://spaces.awi.de/confluence/pages/viewpage.action?pageId=185827416)
+[ESA CryoTEMPO baseline-F manual](https://github.com/pysiral/pysiral/wiki/CryoTEMPO-Baseline%E2%80%90F-Products-%E2%80%90-Setup-and-Operations)
