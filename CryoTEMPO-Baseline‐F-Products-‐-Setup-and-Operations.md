@@ -103,10 +103,10 @@ Citation:
 The sea ice concentration dataset for the regular operational processing and the full mission reprocessing includes source data from SSMIS, AMSR2 and AMSR3.
 This is implemented by using the corresponding OSI-SAF climate data record and interim climate data records:
 
-- CDR: [Reprocessed (CDR) Sea Ice Concentration v3.1 (OSI-450-a1) Files](https://thredds.met.no/thredds/catalog/osisaf/met.no/reprocessed/ice/conc_450a1_files/catalog.html)
-- ICDR: [Continuously Reprocessed (ICDR) Sea Ice Concentration v3.0 from AMSR2 (OSI-438) and AMSR3 (OSI-438-a) Files](https://thredds.met.no/thredds/catalog/osisaf/met.no/reprocessed/ice/conc_450a1_files/catalog.html)
+- CDR: [Reprocessed (CDR) Sea Ice Concentration v3.1 (OSI-450-a1) Files](https://thredds.met.no/thredds/catalog/osisaf/met.no/reprocessed/ice/conc_450a1_files/catalog.html) ([ftp](ftp://osisaf.met.no/reprocessed/ice/conc/v3p1))
+- ICDR: [Continuously Reprocessed (ICDR) Sea Ice Concentration v3.0 from AMSR2 (OSI-438) and AMSR3 (OSI-438-a) Files](https://thredds.met.no/thredds/catalog/osisaf/met.no/reprocessed/ice/conc_450a1_files/catalog.html) ([ftp](ftp://osisaf.met.no/reprocessed/ice/conc-cont-reproc-amsr/v3p0))
 
-The input data needs to be organized as follows: : 
+The input data needs to be organized as follows:
 
 - directory: `{product_dir}/{record_type}/{record_type_version}/{yyyy}/{mm}`
 - filename `ice_conc_{hemisphere_code}_ease2-250_{record_type}-{record_type_version}_{year}{month}{day}1200.nc`
@@ -115,7 +115,7 @@ where
 
 - `product_dir`: The directory defined in `local_machine_def.yaml` for the tag `auxdata_repository.sic.osi-cdr-icdr`
 - `data_record_type`: Either `cdr` or `icdr`
-- `record_type_version`: `v3p1` for data_record_type=`cdr` and `v3.0` for data_record_type=`icdr`
+- `record_type_version`: `v3p1` for data_record_type=`cdr` and `v3p0_amsr` for data_record_type=`icdr`
 - `hemisphere`: Either `nh` or `sh`  (Both are stored in the same directory for any given month)
 
 ### Arctic Snow Climatology
