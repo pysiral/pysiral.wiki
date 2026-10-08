@@ -39,7 +39,6 @@ described further below.
 
 ## Level-2
 
-
 ## Level-3
 
 # Installation
@@ -122,9 +121,7 @@ where
 
 An update version of the CryoTEMPO Northern Hemisphere Snow Climatology can be downloaded from the AWI gitlab:
 
-| Hemisphere | HTTPS Link |
-| ---------- | --------- |
-| Arctic     | [snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc](https://gitlab.awi.de/siteo/cryotempo/cryotempo-snowclim-v2/-/blob/main/snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc?ref_type=heads) |
+Arctic: [snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc](https://gitlab.awi.de/siteo/cryotempo/cryotempo-snowclim-v2/-/blob/main/snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc?ref_type=heads)
 
 The file needs to be placed in the same directory as version 1.0 in CryoTEMPO WSI baseline-E.
 
@@ -143,6 +140,9 @@ Dataset Citation:
 > Andersen, Ole Baltazar; Nilsson, Bjarke (2025). DTU25MSS Mean Sea Surface. Technical University of Denmark. Dataset. <https://doi.org/10.11583/DTU.29412275.v2>
 
 ### DTU26 Mean Dynamic Topography
+
+The DTU26 mean dynamic topography file (`dtu26mdt_err_lon180.nc`) is supplied directly by the DTU team and must be placed in the directory
+defined in `local_machine_def.yaml` entry `auxdata_repository.mdt.dtu26`.
 
 # Operation
 
