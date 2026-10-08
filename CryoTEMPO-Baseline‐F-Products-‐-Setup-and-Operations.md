@@ -16,11 +16,15 @@ This section logs open actions for the CryoTEMPO Baseline-F release of the Winte
 
 - [ ] [Install pysiral from branch production/cryotempo-f001](#installation)
 - [ ] Download static auxiliary data files
-  - [ ] CryoTEMPO surface classification masks
-  - [ ] [DTU25 mean sea surface](dtu25-mean-sea-surface)
-  - [ ] Arctic Snow Climatology v1.1
+  - [ ] [CryoTEMPO surface classification masks](#cryotempo-surface-classification)
+  - [ ] [DTU25 mean sea surface](#dtu25-mean-sea-surface)
+  - [ ] [DTU26 mean dynamic topography](#dtu26-mean-dynamic-topography)
+  - [ ] [Arctic Snow Climatology v1.1](#arctic-snow-climatology)
+  - [ ] [Antarctic Snow Climatology](#antarctic-snow-climatology)
+  - [ ] [Sea ice concentration CDR](#sea-ice-concentration-rep)
 - [ ] Setup operational download for
-  - [ ] operational OSI-SAF sea ice concentration (OSI-408g)
+  - [ ] [operational sea ice concentration (OSI-408g)](#sea-ice-concentration-nrt)
+  - [ ] [sea ice concentration ICDR](#sea-ice-concentration-rep)
   - [ ] US National Ice Center Ice Charts
 - [ ] Setup operational ice chart conversion tool
 
