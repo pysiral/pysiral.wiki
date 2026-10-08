@@ -1,1 +1,1 @@
-Please also see [pysiral.readthedocs.io](https://pysiral.readthedocs.io/en/main/) for the full documentation
+Please also see [pysiral.readthedocs.io](https://pysiral.readthedocs.io/en/main/) for the full pysiral documentation.

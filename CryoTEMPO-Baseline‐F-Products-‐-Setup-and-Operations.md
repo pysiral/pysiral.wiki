@@ -1,5 +1,5 @@
 This page described the setup of the CryoTEMPO winter sea ice (WSI)
-and polar ocean (PO) production systems and the procedures for operation. 
+and polar ocean (PO) production systems and the procedures for operation.
 
 # Open Actions
 
@@ -7,7 +7,7 @@ This section logs open actions for the CryoTEMPO Baseline-F release of the Winte
 
 - [ ] Level-2 processor settings for Polar Ocean are not yet included.
 - [ ] Include updated version of the Mean Dynamic Topography ?
-- [ ] Add update SLA uncertainty for Polar Ocean. 
+- [ ] Add update SLA uncertainty for Polar Ocean.
 - [ ] The CryoSat-2 ICE L1b baseline-F includes updated tides. Does this need to be reflected in the preprocessor settings?
 
 # Checklist
@@ -31,18 +31,16 @@ Compared to the baseline-E release several aspects across all processing levels 
 This section provides a high level summary of changes and additions. Updates in data requirements or pysiral usage are
 described further below.
 
-## Level-1 Pre-Processor
+## Level-1
 
 - The pysiral Level-1 PreProcessor now stores `l1p` files in an additional sub-folder. Before only the file version was used to group
   l1p files with different pre-processor settings.
 - Pre-processor settings have been added
 
+## Level-2
 
-## Level-2 Processor
 
-
-## Level-3 Processor
-
+## Level-3
 
 # Installation
 
@@ -60,11 +58,11 @@ pip install git+https://www.github.com/pysiral/pysiral.git@production/cryotempo-
 
 ## CryoSat-2 Primary Data
 
-The CryoTEMPO baseline-F production branch is configured to use both baseline-E & F of the CryoSat-2 ICE L1b products for near real-time and reprocessed latencies. The required radar modes are `sar` and `sin`. 
-
+The CryoTEMPO baseline-F production branch is configured to use both baseline-E & F of the CryoSat-2 ICE L1b products for near real-time and reprocessed latencies. The required radar modes are `sar` and `sin`.
 
 ## Auxiliary Datasets
 
+This section describes the requires auxiliary datasets, both static and dynamic (need to be updated during operations).
 
 ### CryoTEMPO Surface Classification
 
@@ -75,11 +73,10 @@ The CryoTEMPO surface classification masks are new in Baseline-F. The netCDF fil
 ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/
 ```
 
-| Hemisphere | FTP Link  |
-| ---------- | --------- |
+| Hemisphere | FTP Link                                                                                                                                                                |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Arctic     | [cryotempo-surface_classification-nh-250m-v1p0.nc](ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/cryotempo-surface_classification-nh-250m-v1p0.nc) |
-| Antarctic     | [cryotempo-surface_classification-nh-250m-v1p0.nc](ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/cryotempo-surface_classification-sh-250m-v1p0.nc) |
-
+| Antarctic  | [cryotempo-surface_classification-nh-250m-v1p0.nc](ftp://ftp.awi.de/sea_ice/projects/cryotempo/surface-classification/cryotempo-surface_classification-sh-250m-v1p0.nc) |
 
 ### Sea ice concentration (NRT)
 
@@ -97,9 +94,29 @@ The expected filename is `ice_conc_{hemisphere}_polstere-100_amsr3_{yyyy}{mm}{dd
 > to AMSR3, the current near real-time processor settings will not work with older
 > OSI-408 data.
 
+Citation:
+
+> EUMETSAT OSI SAF, Global Sea Ice Concentration (AMSR3) (2026), OSI-408-g, doi: 10.15770/EUM_SAF_OSI_NRT_2023
+
 ### Sea Ice Concentration (REP)
 
+The sea ice concentration dataset for the regular operational processing and the full mission reprocessing includes source data from SSMIS, AMSR2 and AMSR3.
+This is implemented by using the corresponding OSI-SAF climate data record and interim climate data records:
 
+- CDR: [Reprocessed (CDR) Sea Ice Concentration v3.1 (OSI-450-a1) Files](https://thredds.met.no/thredds/catalog/osisaf/met.no/reprocessed/ice/conc_450a1_files/catalog.html)
+- ICDR: [Continuously Reprocessed (ICDR) Sea Ice Concentration v3.0 from AMSR2 (OSI-438) and AMSR3 (OSI-438-a) Files](https://thredds.met.no/thredds/catalog/osisaf/met.no/reprocessed/ice/conc_450a1_files/catalog.html)
+
+The input data needs to be organized as follows: : 
+
+- directory: `{product_dir}/{record_type}/{record_type_version}/{yyyy}/{mm}`
+- filename `ice_conc_{hemisphere_code}_ease2-250_{record_type}-{record_type_version}_{year}{month}{day}1200.nc`
+
+where
+
+- `product_dir`: The directory defined in `local_machine_def.yaml` for the tag `auxdata_repository.sic.osi-cdr-icdr`
+- `data_record_type`: Either `cdr` or `icdr`
+- `record_type_version`: `v3p1` for data_record_type=`cdr` and `v3.0` for data_record_type=`icdr`
+- `hemisphere`: Either `nh` or `sh`  (Both are stored in the same directory for any given month)
 
 ### Arctic Snow Climatology
 
@@ -107,12 +124,11 @@ An update version of the CryoTEMPO Northern Hemisphere Snow Climatology can be d
 
 | Hemisphere | HTTPS Link |
 | ---------- | --------- |
-| Arctic | [snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc](https://gitlab.awi.de/siteo/cryotempo/cryotempo-snowclim-v2/-/blob/main/snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc?ref_type=heads) |
+| Arctic     | [snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc](https://gitlab.awi.de/siteo/cryotempo/cryotempo-snowclim-v2/-/blob/main/snow-climatology-w99_smlg-ease2_nh_12p5km-p1m-v1p1.nc?ref_type=heads) |
 
 The file needs to be placed in the same directory as version 1.0 in CryoTEMPO WSI baseline-E.
 
 ### Antarctic Snow Climatology
-
 
 ### DTU25 Mean Sea Surface
 
@@ -124,8 +140,9 @@ The local directory of the netCDF file needs to be added to the tag `auxdata_rep
 
 Dataset Citation:
 
-> Andersen, Ole Baltazar; Nilsson, Bjarke (2025). DTU25MSS Mean Sea Surface. Technical University of Denmark. Dataset. https://doi.org/10.11583/DTU.29412275.v2
+> Andersen, Ole Baltazar; Nilsson, Bjarke (2025). DTU25MSS Mean Sea Surface. Technical University of Denmark. Dataset. <https://doi.org/10.11583/DTU.29412275.v2>
 
+### DTU26 Mean Dynamic Topography
 
 # Operation
 
@@ -134,64 +151,65 @@ production of the CryTEMPO baseline-F products.
 
 ## Level-1 Pre-Processor
 
-The call for the Level-1 PreProcessor in the case of CryoTEMPO data is: 
+The call for the Level-1 PreProcessor in the case of CryoTEMPO data is:
 
-```bash 
+```bash
 pysiral l1preproc {l1p_settings} {processing_period} [--hemisphere {hemisphere}]
 ```
 
 where
 
-| Tag | Options  |
+| Tag | Options |
 | --- | ------------------ |
-| `l1p_settings` | baseline-E NRT:`cryosat2_esa_ipf1e_cryotempo_baseline_f001_nrt_v1p5`<br>baseline-E REP : `cryosat2_esa_ipf1e_cryotempo_baseline_f001_rep_v1p5`<br>baseline-F NRT : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_nrt_v1p0`<br>baseline-F REP : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_rep_v1p0` |
-| `processing_period` | `{yyyy}{mm}[{dd}][:{yyyy}{mm}[{dd}]`<br>Processing period that can either be a single day (`2019-04-03`), a single month (`2019-04`) or a range of days or months (two ':'-separated definitions) |
+| `l1p_settings` | baseline-E NRT:`cryosat2_esa_ipf1e_cryotempo_baseline_f001_nrt_v1p0`<br>baseline-E REP : `cryosat2_esa_ipf1e_cryotempo_baseline_f001_rep_v1p0`<br>baseline-F NRT : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_nrt_v1p0`<br>baseline-F REP : `cryosat2_esa_ipf1f_cryotempo_baseline_f001_rep_v1p0` |
+| `processing_period` | `{yyyy}{mm}[{dd}][:{yyyy}{mm}[{dd}]`<br>Processing period that can either be a single day (`2019-04-03`), a single month (`2019-04`) or a range of days or months (two  `:`-separated definitions) |
 | `{hemisphere}` | Either `nh` or `sh` (Optional: If omitted output will be generated for both hemisphere. |
 
 > [!NOTE]
+>
 > - Type `pysiral l1prepoc --help` to get full documentation of the Level-1 pre-processor arguments.
 > - L1P output files are described by the L1P id and a version since this release. The L1P id for pre-processed CryoSat-2 data with the CryoTEMPO settings is `esa_pds_ipf1e_ct` for ICE baseline-E and `esa_pds_ipf1f_ct` for ICE baseline-F
 
 ## Level-2 Processor - Time Periods
 
-This version of the Level-2 processor is to be used for processing full days or months of pre-processed L1 data. 
+This version of the Level-2 processor is to be used for processing full days or months of pre-processed L1 data.
 
-The call for the Level-1 PreProcessor in the case of CryoTEMPO data is: 
+The call for the Level-1 PreProcessor in the case of CryoTEMPO data is:
 
-```bash 
+```bash
 pysiral l2proc esa_cryosat2_cryotempo_{theme}_{hemisphere}_{timeliness}_f001 {processing_period} --input-version {l1p_id}:{l1p_version} --source-dataset-id {source_dataset_id} -l2-output {l2_outputs}
 ```
-where 
 
-| Tag | Options  |
+where
+
+| Tag | Options |
 | --- | ------------------ |
 | `theme` | Either `si` (Winter Sea Ice) or `po` (Polar Ocean) |
 | `hemisphere` | Either `nh` or `sh` |
-| `timeliness` | Either `nrt` or `rep` | 
+| `timeliness` | Either `nrt` or `rep` |
 | `processing_period` | `{yyyy}{mm}[{dd}][:{yyyy}{mm}[{dd}]`<br>Processing period that can either be a single day (`2019-04-03`), a single month (`2019-04`) or a range of days or months (two ':'-separated definitions) |
 | `l1p_id`:`l1p_version` | `esa_pds_ipf1e_ct:v1p5` for CryoSat-2 ICE L1b baseline-E<br>`esa_pds_ipf1f_ct:v1p0` for CryoSat-2 ICE L1b baseline-F |
-| `source-dataset-id` | `baseline_e` for CryoSat-2 ICE L1b baseline-E reprocessed<br>`baseline_e_nrt` for CryoSat-2 ICE L1b baseline-E near real-time<br>`baseline_f` for CryoSat-2 ICE L1b baseline-F reprocessed<br>`baseline_f_nrt` for CryoSat-2 ICE L1b baseline-F near real-time<br>(Must match the tags used in `local_machine_def.yaml`)   |
-| `l2_outputs` | List of output files (:Warning: WSI needs both production and internal output for gridding)<br>theme=`si`: `l2i_esa_cryotempo_si_f001-internal` `l2i_esa_cryotempo_si_f001-production`<br>theme=`pi`: `l2i_esa_cryotempo_po_f001-production` (?) 
+| `source-dataset-id` | `baseline_e` for CryoSat-2 ICE L1b baseline-E reprocessed<br>`baseline_e_nrt` for CryoSat-2 ICE L1b baseline-E near real-time<br>`baseline_f` for CryoSat-2 ICE L1b baseline-F reprocessed<br>`baseline_f_nrt` for CryoSat-2 ICE L1b baseline-F near real-time<br>(Must match the tags used in `local_machine_def.yaml`) |
+| `l2_outputs` | List of output files (:Warning: WSI needs both production and internal output for gridding)<br>theme=`si`: `l2i_esa_cryotempo_si_f001-internal` `l2i_esa_cryotempo_si_f001-production`<br>theme=`pi`: `l2i_esa_cryotempo_po_f001-production` (?)
 
 > [!NOTE]
+>
 > - Type `pysiral l2proc --help` to get full documentation of the Level-2 processor arguments.
-> - The arguments `--input-version` and `--source-dataset-id` have redundant, but the source dataset ID is used to identify the location of the l1p files, while the input version determines the sub-folders for the specific l1p version. This will be simplified in future versions of pysiral. 
+> - The arguments `--input-version` and `--source-dataset-id` have redundant, but the source dataset ID is used to identify the location of the l1p files, while the input version determines the sub-folders for the specific l1p version. This will be simplified in future versions of pysiral.
 
 ## Level-2 Processor - Specific Files
 
 This version of the Level-2 processor works with a list of pre-defined files rather
 than a time period with daily granularity. It will be used for processing near real-time
-data with optimized latency. 
+data with optimized latency.
 
 > [!NOTE]
 > To be completed
-
 
 ## Level-2 Pre-Processor
 
 > [!NOTE]
 > To be completed
-
 
 ## Level-3 Processor
 

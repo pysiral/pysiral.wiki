@@ -8,4 +8,3 @@ pysiral is the **py**thon **s**ea **i**ce **r**adar **al**timetry processing lib
 4. [ESA CryoTEMPO Winter Sea Ice and Polar Ocean thematic products](http://cryosat.mssl.ucl.ac.uk/tempo/)
 
 The availability of pysiral as open source tool is meant to stimulate scientific collaboration and to improve the replicability of data records in the field of sea-ice remote sensing.
-
